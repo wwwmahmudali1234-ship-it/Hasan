@@ -1,0 +1,8 @@
+{
+  "name": "Hasan Media App",
+  "short_name": "HasanMedia",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0f172a",
+  "theme_color": "#0f172a"
+}
