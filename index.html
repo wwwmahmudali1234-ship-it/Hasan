@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#08111f">
+<meta name="description" content="Hasan Media Studio — ভিডিও ও অডিও প্লেয়ার, এডিটর এবং দরকারি টুলস।">
+<link rel="manifest" href="./manifest.json">
+<title>Hasan Media Studio</title>
+<style>
+:root{color-scheme:dark;--bg:#08111f;--panel:#111f33;--panel2:#172941;--line:#263b57;--text:#f4f7fc;--muted:#a5b4c8;--blue:#5592ff;--green:#20bd91;--red:#ff7373}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Noto Sans Bengali",sans-serif;padding-bottom:88px}
+button,input,select{font:inherit}button{cursor:pointer}
+header{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:12px;padding:12px 16px;background:#0d1a2c;border-bottom:1px solid var(--line)}
+.logo{width:46px;height:46px;flex:0 0 46px;border-radius:14px;overflow:hidden;background:linear-gradient(135deg,#5592ff,#8058dc);display:grid;place-items:center;font-weight:800;font-size:22px}
+.logo img{width:100%;height:100%;object-fit:cover}.brand{min-width:0}.brand h1{font-size:15px;margin:0 0 3px}.brand p{font-size:11px;color:var(--muted);margin:0}
+main{width:min(760px,100%);margin:auto;padding:16px}
+.page{display:none}.page.active{display:block}
+.hero{padding:23px;border-radius:22px;background:linear-gradient(135deg,#244b7e,#182b48 70%,#20244d);margin-bottom:20px}
+.eyebrow{font-size:11px;letter-spacing:1.2px;color:#c6dcff}.hero h2{font-size:25px;margin:8px 0}.hero p{font-size:13px;line-height:1.7;color:#d9e5f6;margin:0}
+h3{font-size:17px;margin:20px 0 12px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.tile,.card{background:var(--panel);border:1px solid var(--line);border-radius:17px}
+.tile{min-height:120px;padding:16px;text-align:left;color:var(--text)}.tile:active,.btn:active{transform:scale(.985)}
+.tile .emoji{font-size:26px}.tile b{display:block;margin:8px 0 3px;font-size:14px}.tile small{color:var(--muted);font-size:11px}
+.card{padding:16px;margin-bottom:14px}.card h2{font-size:16px;margin:0 0 10px}.muted,.hint{font-size:12px;color:var(--muted);line-height:1.65}
+input[type=file],input[type=url],select{width:100%;padding:12px;background:#091526;color:var(--text);border:1px solid var(--line);border-radius:11px;margin:7px 0}
+input[type=range]{width:100%;accent-color:var(--blue);margin:8px 0}
+label.control{display:block;margin:14px 0;color:var(--muted);font-size:12px}
+.control-head{display:flex;justify-content:space-between;gap:10px}
+video,audio{width:100%;background:#000;border-radius:12px;margin:10px 0;max-height:380px}
+video[hidden],audio[hidden]{display:none}
+.btn{width:100%;border:0;border-radius:11px;padding:12px;background:var(--blue);color:white;font-weight:700;margin-top:8px}
+.btn.green{background:var(--green);color:#06251d}.btn.secondary{background:#263b57}.btn:disabled{opacity:.45;cursor:not-allowed}
+.status{font-size:12px;line-height:1.6;color:#8fe1c5;margin-top:10px;min-height:18px}.status.error{color:#ff9a9a}
+.filters{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}
+.filters button{border:1px solid var(--line);border-radius:9px;padding:10px 4px;background:#091526;color:var(--text);font-size:12px}
+.filters button.active{border-color:var(--blue);background:#1d3659}
+nav{position:fixed;bottom:0;left:0;right:0;z-index:30;display:grid;grid-template-columns:repeat(4,1fr);padding:8px 4px calc(8px + env(safe-area-inset-bottom));background:#0d1a2c;border-top:1px solid var(--line)}
+nav button{border:0;background:none;color:var(--muted);font-size:10px;padding:4px}nav button span{display:block;font-size:20px;margin-bottom:3px}nav button.active{color:#91baff}
+.notice{background:#302a1a;color:#f4dfa4;padding:11px;border-radius:10px;font-size:11px;line-height:1.6;margin-top:12px}
+@media(min-width:600px){main{padding:22px}.hero{padding:30px}.grid{gap:14px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo"><img src="./logo.webp" alt="Hasan Media Studio" onerror="this.remove();this.parentElement.textContent='H'"></div>
+  <div class="brand"><h1>HASAN MEDIA STUDIO</h1><p>আপনার মিডিয়া, এক জায়গায়</p></div>
+</header>
+<main>
+<section id="home" class="page active">
+  <div class="hero"><div class="eyebrow">WELCOME TO YOUR MEDIA HUB</div><h2>দেখুন, শুনুন ও তৈরি করুন</h2><p>ভিডিও ও অডিও চালান, ভিডিওর আলো-রং ঠিক করুন এবং দরকারি ওয়েব টুল ব্যবহার করুন।</p></div>
+  <h3>আপনার টুলস</h3>
+  <div class="grid">
+    <button class="tile" data-page="player"><span class="emoji">▶️</span><b>মিডিয়া প্লেয়ার</b><small>ফোনের ভিডিও ও অডিও চালান</small></button>
+    <button class="tile" data-page="editor"><span class="emoji">🎬</span><b>ভিডিও এডিটর</b><small>ব্রাইটনেস, কনট্রাস্ট ও ফিল্টার</small></button>
+    <button class="tile" data-page="download"><span class="emoji">📥</span><b>ডাউনলোডার</b><small>সরাসরি মিডিয়া ফাইল লিংক</small></button>
+    <button class="tile" data-page="tools"><span class="emoji">🌐</span><b>ওয়েব টুলস</b><small>বাইরের অনলাইন সার্ভিস</small></button>
+  </div>
+</section>
+
+<section id="player" class="page">
+  <h3>🎧 মিডিয়া প্লেয়ার</h3>
+  <div class="card">
+    <p class="muted">আপনার ফোন থেকে একটি ভিডিও অথবা অডিও ফাইল নির্বাচন করুন।</p>
+    <input id="mediaFile" type="file" accept="video/*,audio/*">
+    <video id="mediaVideo" controls playsinline preload="metadata" hidden></video>
+    <audio id="mediaAudio" controls preload="metadata" hidden></audio>
+    <label class="control"><span class="control-head"><span>ভলিউম</span><b id="volumeText">100%</b></span><input id="volume" type="range" min="0" max="100" value="100"></label>
+    <label class="control"><span class="control-head"><span>ভিডিও ব্রাইটনেস</span><b id="playerBrightText">100%</b></span><input id="playerBright" type="range" min="50" max="150" value="100"></label>
+    <div id="playerStatus" class="status" aria-live="polite"></div>
+  </div>
+</section>
+
+<section id="editor" class="page">
+  <h3>🎬 স্মার্ট ভিডিও এডিটর</h3>
+  <div class="card">
+    <p class="muted">ভিডিও নির্বাচন করে প্রিভিউতে পরিবর্তন দেখুন।</p>
+    <input id="editFile" type="file" accept="video/*">
+    <video id="editVideo" controls playsinline preload="metadata" hidden></video>
+    <label class="control"><span class="control-head"><span>উজ্জ্বলতা</span><b id="brightText">100%</b></span><input id="brightness" type="range" min="50" max="150" value="100"></label>
+    <label class="control"><span class="control-head"><span>কনট্রাস্ট</span><b id="contrastText">100%</b></span><input id="contrast" type="range" min="50" max="150" value="100"></label>
+    <label class="control"><span class="control-head"><span>প্লেব্যাক স্পিড</span><b id="speedText">1.0x</b></span><input id="speed" type="range" min="0.5" max="2" step="0.25" value="1"></label>
+    <div class="filters">
+      <button class="active" data-filter="none">নরমাল</button><button data-filter="grayscale(1)">সাদাকালো</button><button data-filter="sepia(.8)">ভিন্টেজ</button>
+      <button data-filter="saturate(1.8)">হাই কালার</button><button data-filter="invert(1)">নেগেটিভ</button><button id="resetEdit">রিসেট</button>
+    </div>
+    <div id="editStatus" class="status" aria-live="polite">প্রথমে একটি ভিডিও নির্বাচন করুন।</div>
+    <div class="notice">এই সংস্করণে এডিটের পরিবর্তন প্রিভিউতে দেখা যায়। মূল ভিডিও ফাইল পরিবর্তন হয় না এবং এখানে এক্সপোর্ট/সেভের ভুয়া বোতাম রাখা হয়নি।</div>
+  </div>
+</section>
+
+<section id="download" class="page">
+  <h3>📥 ডাইরেক্ট ডাউনলোড</h3>
+  <div class="card">
+    <h2>ভিডিও বা অডিও লিংক</h2><p class="muted">শুধু সরাসরি ফাইলের URL দিন (যেমন MP4, WebM, MP3)। ওয়েবসাইটের সাধারণ পেজের লিংক এখানে কাজ নাও করতে পারে।</p>
+    <input id="mediaUrl" type="url" inputmode="url" placeholder="https://example.com/video.mp4">
+    <button class="btn" id="downloadBtn">লিংক খুলুন / ডাউনলোড চেষ্টা করুন</button>
+    <div id="downloadStatus" class="status" aria-live="polite"></div>
+  </div>
+  <div class="card"><h2>অনলাইন ডাউনলোড টুল</h2><select id="downloadSite"><option value="https://cobalt.tools/">Cobalt</option><option value="https://en.savefrom.net/">SaveFrom</option></select><button class="btn green" id="openDownloader">ওয়েব টুল খুলুন ↗</button></div>
+</section>
+
+<section id="tools" class="page">
+  <h3>🌐 ওয়েব টুলস</h3>
+  <div class="card"><h2>বাইরের ওয়েব প্রক্সি</h2><p class="muted">এটি একটি তৃতীয় পক্ষের ওয়েবসাইট; এই অ্যাপ VPN সংযোগ তৈরি করে না।</p>
+    <select id="proxySite"><option value="https://www.croxyproxy.com/">CroxyProxy</option><option value="https://www.blockaway.net/">BlockAway</option><option value="https://www.proxysite.com/">ProxySite</option></select>
+    <button class="btn" id="openProxy">প্রক্সি ওয়েবসাইট খুলুন ↗</button>
+    <div class="notice">প্রক্সি ওয়েবসাইট আপনার ফোনের অন্য অ্যাপের ইন্টারনেট ট্রাফিক সুরক্ষিত করে না। VPN হিসেবে দেখানো হচ্ছে না।</div>
+  </div>
+</section>
+<footer class="muted" style="text-align:center;padding:12px">HASAN MEDIA STUDIO</footer>
+</main>
+<nav aria-label="প্রধান নেভিগেশন">
+  <button class="active" data-nav="home"><span>⌂</span>হোম</button>
+  <button data-nav="player"><span>▶</span>প্লেয়ার</button>
+  <button data-nav="editor"><span>✂</span>এডিটর</button>
+  <button data-nav="tools"><span>☷</span>টুলস</button>
+</nav>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const pages = ['home','player','editor','download','tools'];
+function showPage(id){
+  if(!pages.includes(id)) return;
+  document.querySelectorAll('.page').forEach(el=>el.classList.toggle('active',el.id===id));
+  document.querySelectorAll('[data-nav]').forEach(el=>el.classList.toggle('active',el.dataset.nav===id || (id==='download' && el.dataset.nav==='tools')));
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+document.querySelectorAll('[data-page],[data-nav]').forEach(el=>el.addEventListener('click',()=>showPage(el.dataset.page||el.dataset.nav)));
+let playerObjectUrl=null, editorObjectUrl=null;
+function setStatus(id,message,error=false){const el=$(id);el.textContent=message;el.classList.toggle('error',error);}
+$('mediaFile').addEventListener('change',()=>{
+  const file=$('mediaFile').files && $('mediaFile').files[0]; if(!file)return;
+  if(playerObjectUrl)URL.revokeObjectURL(playerObjectUrl);
+  playerObjectUrl=URL.createObjectURL(file);
+  const isAudio=file.type.startsWith('audio/');
+  $('mediaAudio').hidden=!isAudio; $('mediaVideo').hidden=isAudio;
+  const target=isAudio?$('mediaAudio'):$('mediaVideo');
+  const other=isAudio?$('mediaVideo'):$('mediaAudio');
+  other.pause(); other.removeAttribute('src'); other.load();
+  target.src=playerObjectUrl; target.load();
+  $('volume').value=100; $('playerBright').value=100; updatePlayerControls();
+  setStatus('playerStatus','ফাইল লোড হয়েছে: '+file.name);
+});
+function updatePlayerControls(){
+  const vol=Number($('volume').value)/100;
+  $('mediaVideo').volume=vol; $('mediaAudio').volume=vol;
+  $('mediaVideo').style.filter='brightness('+$('playerBright').value+'%)';
+  $('volumeText').textContent=$('volume').value+'%';
+  $('playerBrightText').textContent=$('playerBright').value+'%';
+}
+$('volume').addEventListener('input',updatePlayerControls);
+$('playerBright').addEventListener('input',updatePlayerControls);
+
+const editVideo=$('editVideo'); let preset='none';
+function applyEditor(){
+  const b=$('brightness').value,c=$('contrast').value;
+  $('brightText').textContent=b+'%'; $('contrastText').textContent=c+'%';
+  editVideo.style.filter='brightness('+b+'%) contrast('+c+'%)'+(preset==='none'?'':' '+preset);
+}
+$('editFile').addEventListener('change',()=>{
+  const file=$('editFile').files && $('editFile').files[0]; if(!file)return;
+  if(editorObjectUrl)URL.revokeObjectURL(editorObjectUrl);
+  editorObjectUrl=URL.createObjectURL(file); editVideo.src=editorObjectUrl; editVideo.hidden=false; editVideo.load();
+  setStatus('editStatus','ভিডিও প্রস্তুত। পরিবর্তনগুলো প্রিভিউতে দেখুন।');
+  applyEditor();
+});
+$('brightness').addEventListener('input',applyEditor);
+$('contrast').addEventListener('input',applyEditor);
+$('speed').addEventListener('input',()=>{
+  editVideo.playbackRate=Number($('speed').value);
+  $('speedText').textContent=Number($('speed').value).toFixed(2).replace(/0$/,'')+'x';
+});
+document.querySelectorAll('[data-filter]').forEach(btn=>btn.addEventListener('click',()=>{
+  preset=btn.dataset.filter;
+  document.querySelectorAll('[data-filter]').forEach(b=>b.classList.toggle('active',b===btn));
+  applyEditor();
+}));
+$('resetEdit').addEventListener('click',()=>{
+  $('brightness').value=100;$('contrast').value=100;$('speed').value=1;
+  editVideo.playbackRate=1;preset='none';
+  document.querySelectorAll('[data-filter]').forEach(b=>b.classList.toggle('active',b.dataset.filter==='none'));
+  $('speedText').textContent='1.0x';applyEditor();
+});
+$('downloadBtn').addEventListener('click',()=>{
+  let url;try{url=new URL($('mediaUrl').value.trim());if(!['http:','https:'].includes(url.protocol))throw Error();}
+  catch(_){setStatus('downloadStatus','সঠিক http বা https লিংক দিন।',true);return;}
+  const a=document.createElement('a');a.href=url.href;a.target='_blank';a.rel='noopener noreferrer';a.download='';
+  document.body.appendChild(a);a.click();a.remove();
+  setStatus('downloadStatus','লিংক খোলার অনুরোধ পাঠানো হয়েছে। সার্ভার বা ব্রাউজার ডাউনলোড আটকাতে পারে।');
+});
+$('openDownloader').addEventListener('click',()=>window.open($('downloadSite').value,'_blank','noopener,noreferrer'));
+$('openProxy').addEventListener('click',()=>window.open($('proxySite').value,'_blank','noopener,noreferrer'));
+if('serviceWorker' in navigator && location.protocol!=='file:'){
+  window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(err=>console.warn('Service worker:',err)));
+}
+window.addEventListener('pagehide',()=>{
+  if(playerObjectUrl)URL.revokeObjectURL(playerObjectUrl);
+  if(editorObjectUrl)URL.revokeObjectURL(editorObjectUrl);
+});
+</script>
+</body>
+                                                               </html>
+                                                               
